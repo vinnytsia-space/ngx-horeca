@@ -1,0 +1,1 @@
+import{nt as Er,tt as En}from"./main-MSPQQ3VV.js";function o(t,e){En(t,({value:a})=>a()&&!a().trim()?Er({message:e}):null)}function d(){let t=/* @__PURE__ */ new Date,e=a=>String(a).padStart(2,`0`);return`${t.getFullYear()}-${e(t.getMonth()+1)}-${e(t.getDate())}`}export{o as n,d as t};
