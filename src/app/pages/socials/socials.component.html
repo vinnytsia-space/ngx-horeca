@@ -1,0 +1,571 @@
+<main class="mx-auto max-w-[var(--container)] px-3 pb-8 pt-3 sm:px-4 sm:pb-10">
+	<section
+		class="socials-shell overflow-hidden rounded-[1.4rem] border border-[var(--c-border)] bg-[var(--c-bg-secondary)] shadow-[var(--shadow-sm)]"
+	>
+		<div class="border-b border-[var(--c-border)] px-4 py-5 sm:px-6 sm:py-6">
+			<p
+				class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+			>
+				<span [translate]="'Соцмережі'">{{ 'Соцмережі' }}</span>
+			</p>
+			<h1 class="mt-2 text-[1.8rem] font-semibold leading-9 text-[var(--c-text-secondary)]">
+				<span [translate]="'Контакти та соціальні мережі Horeca'">{{
+					'Контакти та соціальні мережі Horeca'
+				}}</span>
+			</h1>
+			<p class="mt-2 max-w-[42rem] text-sm leading-6 text-[var(--c-text-muted)]">
+				<span
+					[translate]="'Демо-дані для шаблону: телефон, email, адреса, месенджери та соціальні платформи для HoReCa бізнесу.'"
+					>{{
+						'Демо-дані для шаблону: телефон, email, адреса, месенджери та соціальні платформи для HoReCa бізнесу.'
+					}}</span
+				>
+			</p>
+		</div>
+
+		<div
+			class="grid gap-4 p-4 lg:p-6"
+			[class]="
+				hasMessengerLinks
+					? 'lg:grid-cols-[minmax(0,1fr)_18rem_minmax(0,1fr)]'
+					: 'lg:grid-cols-[minmax(0,1fr)_18rem]'
+			"
+		>
+			<div class="space-y-4">
+				<a
+					class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+					[href]="companyPhoneHref"
+					[attr.aria-label]="'Зателефонувати до Horeca'"
+					translate
+					[translate]="{ ariaLabel: 'Зателефонувати до Horeca' }"
+					[vars]="companyVars"
+				>
+					<div class="flex items-start gap-4">
+						<span
+							class="icon-wrap mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-semibold"
+							aria-hidden="true"
+						>
+							☎
+						</span>
+
+						<div class="min-w-0">
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								<span [translate]="'Телефон'">{{ 'Телефон' }}</span>
+							</p>
+							<p class="mt-2 text-lg font-semibold text-[var(--c-text-secondary)]">
+								{{ company.phone }}
+							</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--c-text-muted)]">
+								<span
+									[translate]="'Демо-номер телефону для бронювання столика, доставки або уточнення деталей.'"
+									>{{
+										'Демо-номер телефону для бронювання столика, доставки або уточнення деталей.'
+									}}</span
+								>
+							</p>
+						</div>
+					</div>
+				</a>
+
+				<a
+					class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+					[href]="companyEmailHref"
+					[attr.aria-label]="'Написати Horeca на email'"
+					translate
+					[translate]="{ ariaLabel: 'Написати Horeca на email' }"
+					[vars]="companyVars"
+				>
+					<div class="flex items-start gap-4">
+						<span
+							class="icon-wrap mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-semibold"
+							aria-hidden="true"
+						>
+							@
+						</span>
+
+						<div class="min-w-0">
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								<span [translate]="'Електронна пошта'">{{ 'Електронна пошта' }}</span>
+							</p>
+							<p
+								class="mt-2 break-all text-lg font-semibold text-[var(--c-text-secondary)]"
+							>
+								{{ company.email }}
+							</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--c-text-muted)]">
+								<span
+									[translate]="'Демо-email для запитів щодо подій, святкувань і партнерства.'"
+									>{{
+										'Демо-email для запитів щодо подій, святкувань і партнерства.'
+									}}</span
+								>
+							</p>
+						</div>
+					</div>
+				</a>
+
+				@if (socials.map.url) {
+					<a
+						class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+						[href]="socials.map.url"
+						target="_blank"
+						rel="noreferrer nofollow"
+						[attr.aria-label]="'Відкрити демо-адресу Horeca на мапі'"
+						translate
+						[translate]="{ ariaLabel: 'Відкрити демо-адресу Horeca на мапі' }"
+					>
+						<ng-container [ngTemplateOutlet]="addressContent" />
+					</a>
+				} @else {
+					<div
+						class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)]"
+					>
+						<ng-container [ngTemplateOutlet]="addressContent" />
+					</div>
+				}
+
+				<ng-template #addressContent>
+					<div class="flex items-start gap-4">
+						<span
+							class="icon-wrap mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-semibold"
+							aria-hidden="true"
+						>
+							⌖
+						</span>
+
+						<div class="min-w-0">
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								<span [translate]="'Адреса'">{{ 'Адреса' }}</span>
+							</p>
+							<p
+								class="mt-2 text-lg font-semibold leading-7 text-[var(--c-text-secondary)]"
+							>
+								{{ company.address }}
+							</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--c-text-muted)]">
+								<span
+									[translate]="'Демо-адреса для ресторану, кафе, готелю або кейтерингового бізнесу.'"
+									>{{
+										'Демо-адреса для ресторану, кафе, готелю або кейтерингового бізнесу.'
+									}}</span
+								>
+							</p>
+						</div>
+					</div>
+				</ng-template>
+			</div>
+
+			<div
+				class="logo-panel relative flex min-h-[18rem] items-center justify-center rounded-[1.25rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-6 shadow-[var(--shadow-sm)]"
+			>
+				<div class="absolute inset-0 opacity-70" aria-hidden="true"></div>
+				<div class="relative text-center">
+					<img
+						class="mx-auto h-auto w-[11rem] drop-shadow-[0_14px_30px_rgba(0,0,0,0.16)] sm:w-[12.5rem]"
+						ngSrc="logo.png"
+						[alt]="company.name"
+						width="720"
+						height="720"
+						priority
+					/>
+					<p
+						class="mt-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+					>
+						{{ company.name }}
+					</p>
+				</div>
+			</div>
+
+			@if (hasMessengerLinks) {
+				<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+					@if (socials.telegram.url) {
+						<a
+							class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.telegram.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Telegram Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Telegram Horeca' }"
+						>
+							<p class="text-sm font-semibold text-[var(--c-text-secondary)]">Telegram</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.telegram.label }}</p>
+						</a>
+					}
+
+					@if (socials.viber.url) {
+						<a
+							class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.viber.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Viber Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Viber Horeca' }"
+							[vars]="companyVars"
+						>
+							<p class="text-sm font-semibold text-[var(--c-text-secondary)]">Viber</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--c-text-muted)]">
+								{{ company.phone }}
+							</p>
+						</a>
+					}
+
+					@if (socials.whatsapp.url) {
+						<a
+							class="contact-card block rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.whatsapp.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо WhatsApp Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо WhatsApp Horeca' }"
+							[vars]="companyVars"
+						>
+							<p class="text-sm font-semibold text-[var(--c-text-secondary)]">WhatsApp</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--c-text-muted)]">
+								{{ company.phone }}
+							</p>
+						</a>
+					}
+				</div>
+			}
+		</div>
+
+		<div class="border-t border-[var(--c-border)] px-4 py-6 sm:px-6 lg:px-8">
+			<form
+				class="mb-5 grid gap-4 rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] lg:grid-cols-[minmax(0,1fr)_12rem]"
+				[formRoot]="contactForm"
+			>
+				<div class="grid gap-4">
+					<label class="block">
+						<span class="flex items-center gap-2 text-sm font-semibold text-[var(--c-text-secondary)]">
+							<span>
+								<span [translate]="'Телефон'">{{ 'Телефон' }}</span>
+								<span class="text-[var(--c-secondary)]" aria-hidden="true">*</span>
+							</span>
+							<span
+								class="rounded-full bg-[color:rgba(197,61,61,0.14)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--c-secondary)]"
+								[translate]="'Обов’язково'"
+							>
+								{{ 'Обов’язково' }}
+							</span>
+						</span>
+						<input
+							class="mt-2 w-full rounded-[0.9rem] border border-[var(--c-secondary)] bg-[var(--c-bg-tertiary)] px-4 py-3 text-sm text-[var(--c-text-secondary)] shadow-[var(--shadow-sm)] outline-none ring-1 ring-[color:rgba(197,61,61,0.24)] transition-colors focus:border-[var(--c-secondary)] focus:ring-2"
+							type="tel"
+							autocomplete="tel"
+							[attr.placeholder]="company.phone"
+							[formField]="contactForm.phone"
+							[attr.aria-required]="true"
+							[attr.aria-invalid]="contactForm.phone().invalid()"
+							aria-describedby="social-contact-phone-help"
+						/>
+						@if (contactForm.phone().touched() && contactForm.phone().invalid()) {
+							<p
+								id="social-contact-phone-help"
+								class="mt-2 text-xs font-semibold text-[var(--c-secondary)]"
+							>
+								<span [translate]="'Номер телефону обов’язковий'">
+									{{ 'Номер телефону обов’язковий' }}
+								</span>
+							</p>
+						} @else {
+							<p
+								id="social-contact-phone-help"
+								class="mt-2 text-xs font-medium text-[var(--c-text-muted)]"
+							>
+								<span [translate]="'Потрібен для підтвердження бронювання'">
+									{{ 'Потрібен для підтвердження бронювання' }}
+								</span>
+							</p>
+						}
+					</label>
+
+					<label class="block">
+						<span class="flex items-center gap-2 text-sm font-semibold text-[var(--c-text-secondary)]">
+							<span [translate]="'Повідомлення'">{{ 'Повідомлення' }}</span>
+						</span>
+						<textarea
+							class="mt-2 min-h-28 w-full resize-y rounded-[0.9rem] border border-[var(--c-border)] bg-[var(--c-bg-tertiary)] px-4 py-3 text-sm text-[var(--c-text-secondary)] shadow-[var(--shadow-sm)] outline-none transition-colors focus:border-[var(--c-secondary)]"
+							[formField]="contactForm.message"
+							aria-describedby="social-contact-message-help"
+						></textarea>
+						<p
+							id="social-contact-message-help"
+							class="mt-2 text-xs font-medium text-[var(--c-text-muted)]"
+						>
+							<span [translate]="'Надішліть пряме запитання або звернення.'">
+								{{ 'Надішліть пряме запитання або звернення.' }}
+							</span>
+						</p>
+					</label>
+				</div>
+
+				<div class="flex flex-col justify-end">
+					<button
+						class="ui-btn ui-btn-primary justify-center disabled:cursor-not-allowed disabled:opacity-60"
+						type="submit"
+						[disabled]="!!submittedRequest()"
+					>
+						<span [translate]="'Надіслати повідомлення'">{{ 'Надіслати повідомлення' }}</span>
+					</button>
+
+					@if (submitMessage()) {
+						<div class="mt-3 rounded-[0.9rem] bg-[color:rgba(70,130,90,0.12)] p-3 text-sm font-semibold leading-6 text-[var(--c-text-secondary)]">
+							<span [translate]="submitMessage()">{{ submitMessage() }}</span>
+						</div>
+					}
+
+					@if (submitError()) {
+						<div class="mt-3 rounded-[0.9rem] bg-[color:rgba(197,61,61,0.14)] p-3 text-sm font-semibold leading-6 text-[var(--c-secondary)]">
+							<span [translate]="submitError()">{{ submitError() }}</span>
+						</div>
+					}
+				</div>
+			</form>
+
+			@if (hasSocialLinks) {
+				<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					@if (socials.instagram.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.instagram.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Instagram Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Instagram Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Instagram
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.instagram.label }}</p>
+						</a>
+					}
+
+					@if (socials.facebook.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.facebook.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Facebook Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Facebook Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Facebook
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.facebook.label }}</p>
+						</a>
+					}
+
+					@if (socials.tiktok.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.tiktok.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо TikTok Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо TikTok Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								TikTok
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.tiktok.label }}</p>
+						</a>
+					}
+
+					@if (socials.youtube.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.youtube.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо YouTube Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо YouTube Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								YouTube
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.youtube.label }}</p>
+						</a>
+					}
+
+					@if (socials.threads.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.threads.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Threads Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Threads Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Threads
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.threads.label }}</p>
+						</a>
+					}
+
+					@if (socials.x.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.x.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо X Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо X Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								X
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.x.label }}</p>
+						</a>
+					}
+
+					@if (socials.linkedin.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.linkedin.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо LinkedIn Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо LinkedIn Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								LinkedIn
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.linkedin.label }}</p>
+						</a>
+					}
+
+					@if (socials.pinterest.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.pinterest.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Pinterest Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Pinterest Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Pinterest
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.pinterest.label }}</p>
+						</a>
+					}
+
+					@if (socials.googleBusiness.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.googleBusiness.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Google Business Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Google Business Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Google Business
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.googleBusiness.label }}</p>
+						</a>
+					}
+
+					@if (socials.tripadvisor.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.tripadvisor.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Tripadvisor Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Tripadvisor Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Tripadvisor
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">{{ socials.tripadvisor.label }}</p>
+						</a>
+					}
+
+					@if (socials.boltFood.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.boltFood.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Bolt Food Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Bolt Food Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Bolt Food
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">
+								<span [translate]="'Доставка'">{{ 'Доставка' }}</span>
+							</p>
+						</a>
+					}
+
+					@if (socials.glovo.url) {
+						<a
+							class="social-card flex min-h-[9rem] flex-col justify-between rounded-[1.1rem] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-4 shadow-[var(--shadow-sm)] transition-transform duration-200 hover:-translate-y-0.5"
+							[href]="socials.glovo.url"
+							target="_blank"
+							rel="noreferrer nofollow"
+							[attr.aria-label]="'Відкрити демо Glovo Horeca'"
+							translate
+							[translate]="{ ariaLabel: 'Відкрити демо Glovo Horeca' }"
+						>
+							<p
+								class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--c-secondary)]"
+							>
+								Glovo
+							</p>
+							<p class="mt-3 text-sm leading-6 text-[var(--c-text-muted)]">
+								<span [translate]="'Доставка'">{{ 'Доставка' }}</span>
+							</p>
+						</a>
+					}
+				</div>
+			}
+		</div>
+	</section>
+</main>
